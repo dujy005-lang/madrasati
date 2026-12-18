@@ -206,4 +206,60 @@
       <button class="menu-item" data-panel="notices"><span class="menu-left"><span class="gold-dot"></span>الإعلانات والتحاضير</span><span class="chevron">‹</span></button>
     </div>
 
-    <div class="panel" id="panel-
+    <div class="panel" id="panel-grades">
+      <div class="section-label">درجات المواد</div>
+      <div id="gradesList"></div>
+      <div class="chart-box">
+        <div class="chart-title">المستوى اليومي</div>
+        <div class="bars" id="levelBars"></div>
+      </div>
+      <div class="form-box">
+        <input id="gradeSubject" placeholder="المادة (مثلاً: الرياضيات)" />
+        <input id="gradeScore" type="number" min="0" max="100" placeholder="الدرجة (0 - 100)" />
+        <button class="btn-primary" onclick="addGrade()">إضافة / تحديث درجة</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-homework">
+      <div class="section-label">الواجبات</div>
+      <div id="homeworkList"></div>
+      <div class="form-box">
+        <input id="hwTitle" placeholder="عنوان الواجب" />
+        <input id="hwStatus" placeholder="الحالة" />
+        <button class="btn-primary" onclick="addItem('homework', 'hwTitle', 'hwStatus')">إضافة واجب</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-daily">
+      <div class="section-label">المتابعة اليومية</div>
+      <div id="dailyList"></div>
+      <div class="form-box">
+        <input id="dailyTitle" placeholder="البند" />
+        <input id="dailyStatus" placeholder="الملاحظة أو اليوم" />
+        <button class="btn-primary" onclick="addItem('daily', 'dailyTitle', 'dailyStatus')">إضافة متابعة</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-exams">
+      <div class="section-label">الامتحانات</div>
+      <div id="examsList"></div>
+      <div class="form-box">
+        <input id="examTitle" placeholder="المادة" />
+        <input id="examStatus" placeholder="الموعد" />
+        <button class="btn-primary" onclick="addItem('exams', 'examTitle', 'examStatus')">إضافة امتحان</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-attendance">
+      <div class="section-label">الحضور والغياب</div>
+      <div class="row-card"><span>أيام الحضور</span><span class="val-ok" id="attPresent">19</span></div>
+      <div class="row-card"><span>أيام الغياب</span><span class="val-warn" id="attAbsent">1</span></div>
+      <div class="form-box">
+        <input id="presentInput" type="number" min="0" placeholder="عدد أيام الحضور" />
+        <input id="absentInput" type="number" min="0" placeholder="عدد أيام الغياب" />
+        <button class="btn-primary" onclick="saveAttendance()">تحديث الحضور والغياب</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-behavior">
+      <div class="section-label">السلوك</div>
