@@ -4,5 +4,17 @@
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#F9D8E6"
+  "theme_color": "#F9D8E6",
+  "icons": [
+    {
+      "src": "https://api.qrserver.com/v1/create-qr-code/?size=192x192&data=madrasati",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=madrasati",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
