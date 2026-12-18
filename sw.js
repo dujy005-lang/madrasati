@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madrasati-v6';
+const CACHE_NAME = 'madrasati-v7';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
