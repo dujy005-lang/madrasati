@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرستي</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#F9D8E6" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --pink: #F9D8E6;
+      --pink-dark: #D98FB0;
+      --text: #222222;
+      --muted: #666666;
+      --border: #F2C4D8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--pink);
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+    main { max-width: 680px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    select, input, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    button {
+      background: var(--pink);
+      border-color: var(--pink-dark);
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .result {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #FFF7FA;
+      border: 1px dashed var(--pink-dark);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--pink);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-inline-end: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مدرستي</h1>
+    <p>متابعة الحضور والدرجات عبر الباركود — الأول متوسط إلى السادس إعدادي</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>بحث سريع برمز الطالب / الباركود</h2>
+      <div class="row">
+        <div>
+          <label for="stage">المرحلة الدراسية</label>
+          <select id="stage">
+            <option>الأول متوسط</option>
+            <option>الثاني متوسط</option>
+            <option selected>الثالث متوسط</option>
+            <option>الرابع إعدادي</option>
+            <option>الخامس إعدادي</option>
+            <option>السادس إعدادي</option>
+          </select>
+        </div>
+        <div>
+          <label for="code">رمز الطالب (ID)</label>
+          <input id="code" type="text" placeholder="مثال: STU-101" />
+        </div>
+      </div>
+      <button id="checkBtn" type="button">عرض السجل</button>
+      <div id="output" class="result">أدخلي رمز الطالب أو اختاري المرحلة لعرض ملخص الحضور والدرجات.</div>
+    </section>
+
+    <section class="card">
+      <h2>تثبيت التطبيق على جهاز ولي الأمر</h2>
+      <p style="margin:0;color:var(--muted);font-size:0.9rem;line-height:1.6;">
+        من قائمة المتصفح (⋮) اختاري <strong>إضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong> بعد فتح رابط المنصة عبر QR.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const sampleData = {
+      'STU-101': { name: 'نور الهدى', attendance: '96%', absences: '2 أيام', avg: '91.5' },
+      'STU-102': { name: 'علي حسين', attendance: '89%', absences: '5 أيام', avg: '84.0' }
+    };
+
+    document.getElementById('checkBtn').addEventListener('click', () => {
+      const stage = document.getElementById('stage').value;
+      const code = document.getElementById('code').value.trim().toUpperCase();
+      const out = document.getElementById('output');
+      const rec = sampleData[code];
+
+      if (!code) {
+        out.innerHTML = `<span class="badge">${stage}</span> الرجاء إدخال رمز الطالب (جربي <strong>STU-101</strong>).`;
+        return;
+      }
+      if (!rec) {
+        out.innerHTML = `<span class="badge">${stage}</span> لا يوجد سجل محفوظ للرمز <strong>${code}</strong> حالياً.`;
+        return;
+      }
+      out.innerHTML = `
+        <span class="badge">${stage}</span>
+        <strong>${rec.name}</strong> (${code})<br/>
+        نسبة الحضور: <strong>${rec.attendance}</strong> — الغيابات: <strong>${rec.absences}</strong><br/>
+        المعدل الحالي: <strong>${rec.avg}</strong>
+      `;
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
