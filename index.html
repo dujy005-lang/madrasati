@@ -5,240 +5,520 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مدرستي</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#f3d6e1" />
+  <meta name="theme-color" content="#1A3A5A" />
   <style>
     :root {
-      --bg: #fdf7fa;
-      --card: #ffffff;
-      --pink: #f3d6e1;
-      --pink-dark: #9e3f68;
-      --text: #2b2327;
-      --muted: #6e5c64;
-      --border: #ecd6df;
+      --navy: #1A3A5A;
+      --navy-dark: #122940;
+      --gold: #E5B94C;
+      --bg: #F3F5F8;
+      --card: #FFFFFF;
+      --text: #1B2430;
+      --muted: #64748B;
+      --ok: #1E7E5A;
+      --warn: #B8820A;
+      --border: #E2E8F0;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      min-height: 100vh;
+      padding: 16px 14px 36px;
     }
-    header {
-      background: var(--pink);
-      padding: 18px 16px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+    .app {
+      max-width: 440px;
+      margin: 0 auto;
     }
-    header h1 { margin: 0; font-size: 24px; color: var(--pink-dark); }
-    header p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
-    main { max-width: 720px; margin: 16px auto; padding: 0 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+    .header-card {
+      background: linear-gradient(160deg, var(--navy), var(--navy-dark));
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 24px rgba(18, 41, 64, 0.18);
       margin-bottom: 14px;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-    input, select, textarea, button {
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      padding: 11px 12px;
-      font-size: 14px;
-      width: 100%;
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .row > * { flex: 1 1 180px; }
-    button.primary {
-      background: var(--pink);
-      color: var(--pink-dark);
+    .header-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    .item {
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fffafc;
+    .sub-student {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
     }
-    .badge {
-      display: inline-block;
-      background: var(--pink);
-      color: var(--pink-dark);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      margin-bottom: 6px;
+    .student-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
     }
-    .section { display: none; }
-    .section.active { display: block; }
-    nav.bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
-      z-index: 20;
-    }
-    nav.bottom-nav button {
-      background: none;
+    .student-bar input, .student-bar select {
       border: none;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 4px;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13px;
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+    }
+    .student-bar input { flex: 1; min-width: 0; }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(18, 41, 64, 0.14);
+      transition: transform 0.12s ease;
+    }
+    .menu-item:active { transform: scale(0.985); }
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .gold-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(229, 185, 76, 0.22);
+    }
+    .chevron {
+      font-size: 20px;
+      opacity: 0.9;
+      line-height: 1;
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .panel.active { display: block; }
+    .section-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 4px 0 10px;
+    }
+    .row-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .val-ok { color: var(--ok); font-weight: 800; font-size: 16px; }
+    .val-warn { color: var(--warn); font-weight: 800; font-size: 14px; }
+    .chart-box {
+      margin-top: 12px;
+      background: linear-gradient(160deg, var(--navy), var(--navy-dark));
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+    }
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: end;
+      gap: 8px;
+      height: 92px;
+    }
+    .bar {
+      background: var(--gold);
+      border-radius: 8px 8px 4px 4px;
+      min-height: 18px;
+    }
+    .form-box {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .form-box input, .form-box select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
-    nav.bottom-nav button.active {
-      color: var(--pink-dark);
-      background: #fdf0f5;
-      border-radius: 10px;
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #B91C1C;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .footnote {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>مدرستي</h1>
-    <p>متابعة الحضور والدرجات والواجبات والامتحانات والتحاضير</p>
-  </header>
-
-  <main>
-    <!-- الرئيسية -->
-    <section id="tab-home" class="section active">
-      <div class="card">
-        <h3>بحث سريع برمز الطالب / الباركود</h3>
-        <div class="row">
-          <select id="grade">
-            <option>الأول متوسط</option>
-            <option>الثاني متوسط</option>
-            <option selected>الثالث متوسط</option>
-            <option>الرابع إعدادي</option>
-            <option>الخامس إعدادي</option>
-            <option>السادس إعدادي</option>
-          </select>
-          <input id="studentId" value="STU-101" placeholder="مثال: STU-101" />
-        </div>
-        <button class="primary" onclick="showRecord()">عرض السجل</button>
-        <div id="recordBox" class="item">
-          <span class="badge" id="recGrade">الثالث متوسط</span>
-          <div><strong id="recName">نور الهدى (STU-101)</strong></div>
-          <div>نسبة الحضور: 96% — الغيابات: 2 أيام</div>
-          <div>المعدل الحالي: 91.5</div>
-        </div>
+  <div class="app">
+    <div class="header-card">
+      <div class="header-top">
+        <h1 class="header-title" id="screenTitle">متابعة الطالب</h1>
+        <button class="back-btn" id="backBtn" style="display:none" onclick="goHome()">القائمة</button>
       </div>
-    </section>
+      <p class="sub-student" id="studentSubtitle">الطالب: مايا حسن (حفظ محلي)</p>
+      <div class="student-bar" id="studentBar">
+        <input id="studentNameInput" placeholder="اسم الطالب أو الرمز" oninput="updateStudentMeta()" />
+        <select id="gradeSelect" onchange="updateStudentMeta()">
+          <option value="الثالث متوسط">الثالث متوسط</option>
+          <option value="الثاني متوسط">الثاني متوسط</option>
+          <option value="الأول متوسط">الأول متوسط</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- القائمة الرئيسية بنفس أسلوب البطاقات -->
+    <div class="menu-list" id="homeMenu">
+      <button class="menu-item" onclick="openPanel('grades')">
+        <span class="menu-left"><span class="gold-dot"></span>الدرجات</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('homework')">
+        <span class="menu-left"><span class="gold-dot"></span>الواجبات</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('daily')">
+        <span class="menu-left"><span class="gold-dot"></span>المستوى اليومي</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('exams')">
+        <span class="menu-left"><span class="gold-dot"></span>الامتحانات</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('attendance')">
+        <span class="menu-left"><span class="gold-dot"></span>الحضور والغياب</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('behavior')">
+        <span class="menu-left"><span class="gold-dot"></span>السلوك</span>
+        <span class="chevron">‹</span>
+      </button>
+      <button class="menu-item" onclick="openPanel('notices')">
+        <span class="menu-left"><span class="gold-dot"></span>الإعلانات والتحاضير</span>
+        <span class="chevron">‹</span>
+      </button>
+    </div>
+
+    <!-- الدرجات + المستوى اليومي -->
+    <div class="panel" id="panel-grades">
+      <div class="section-label">درجات المواد</div>
+      <div id="gradesList"></div>
+      <div class="chart-box">
+        <div class="chart-title">المستوى اليومي</div>
+        <div class="bars" id="levelBars"></div>
+      </div>
+      <div class="form-box">
+        <input id="gradeSubject" placeholder="المادة (مثلاً: الرياضيات)" />
+        <input id="gradeScore" type="number" min="0" max="100" placeholder="الدرجة (0 - 100)" />
+        <button class="btn-primary" onclick="addGrade()">إضافة / تحديث درجة</button>
+      </div>
+    </div>
 
     <!-- الواجبات -->
-    <section id="tab-hw" class="section">
-      <div class="card">
-        <h3>الواجبات اليومية</h3>
-        <div class="row">
-          <input id="hwSubject" placeholder="المادة (مثلاً: الرياضيات)" />
-          <input id="hwDue" placeholder="الموعد (مثلاً: الأحد)" />
-        </div>
-        <textarea id="hwText" rows="2" placeholder="اكتبي تفاصيل الواجب..."></textarea>
-        <br /><br />
-        <button class="primary" onclick="addEntry('hw', 'hwSubject', 'hwDue', 'hwText', 'hwList')">إضافة واجب</button>
-        <div id="hwList"></div>
+    <div class="panel" id="panel-homework">
+      <div class="section-label">الواجبات</div>
+      <div id="homeworkList"></div>
+      <div class="form-box">
+        <input id="hwTitle" placeholder="عنوان الواجب (مثلاً: واجب الفيزياء)" />
+        <input id="hwStatus" placeholder="الحالة (مثلاً: تم التسليم)" />
+        <button class="btn-primary" onclick="addItem('homework', 'hwTitle', 'hwStatus')">إضافة واجب</button>
       </div>
-    </section>
+    </div>
+
+    <!-- المستوى اليومي -->
+    <div class="panel" id="panel-daily">
+      <div class="section-label">المتابعة اليومية</div>
+      <div id="dailyList"></div>
+      <div class="form-box">
+        <input id="dailyTitle" placeholder="البند (مثلاً: تحضير الأحياء)" />
+        <input id="dailyStatus" placeholder="الملاحظة أو اليوم" />
+        <button class="btn-primary" onclick="addItem('daily', 'dailyTitle', 'dailyStatus')">إضافة متابعة</button>
+      </div>
+    </div>
 
     <!-- الامتحانات -->
-    <section id="tab-exams" class="section">
-      <div class="card">
-        <h3>جدول الامتحانات</h3>
-        <div class="row">
-          <input id="exSubject" placeholder="المادة (مثلاً: الكيمياء)" />
-          <input id="exDate" placeholder="التاريخ (مثلاً: 2026-12-24)" />
-        </div>
-        <textarea id="exText" rows="2" placeholder="الفصول أو الملاحظات..."></textarea>
-        <br /><br />
-        <button class="primary" onclick="addEntry('exams', 'exSubject', 'exDate', 'exText', 'examsList')">إضافة امتحان</button>
-        <div id="examsList"></div>
+    <div class="panel" id="panel-exams">
+      <div class="section-label">الامتحانات</div>
+      <div id="examsList"></div>
+      <div class="form-box">
+        <input id="examTitle" placeholder="المادة (مثلاً: امتحان الكيمياء)" />
+        <input id="examStatus" placeholder="الموعد (مثلاً: الأحد)" />
+        <button class="btn-primary" onclick="addItem('exams', 'examTitle', 'examStatus')">إضافة امتحان</button>
       </div>
-    </section>
+    </div>
 
-    <!-- التحاضير -->
-    <section id="tab-prep" class="section">
-      <div class="card">
-        <h3>التحاضير والملخصات</h3>
-        <div class="row">
-          <input id="prSubject" placeholder="المادة (مثلاً: الأحياء)" />
-          <input id="prTopic" placeholder="عنوان التحضير" />
-        </div>
-        <textarea id="prText" rows="2" placeholder="نقاط التحضير أو القوانين..."></textarea>
-        <br /><br />
-        <button class="primary" onclick="addEntry('prep', 'prSubject', 'prTopic', 'prText', 'prepList')">حفظ تحضير</button>
-        <div id="prepList"></div>
+    <!-- الحضور والغياب -->
+    <div class="panel" id="panel-attendance">
+      <div class="section-label">الحضور والغياب</div>
+      <div class="row-card"><span>أيام الحضور</span><span class="val-ok" id="attPresent">19</span></div>
+      <div class="row-card"><span>أيام الغياب</span><span class="val-warn" id="attAbsent">1</span></div>
+      <div class="form-box">
+        <input id="presentInput" type="number" min="0" placeholder="عدد أيام الحضور" />
+        <input id="absentInput" type="number" min="0" placeholder="عدد أيام الغياب" />
+        <button class="btn-primary" onclick="saveAttendance()">تحديث الحضور والغياب</button>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <nav class="bottom-nav">
-    <button class="active" data-tab="tab-home" onclick="switchTab(this)">الرئيسية</button>
-    <button data-tab="tab-hw" onclick="switchTab(this)">الواجبات</button>
-    <button data-tab="tab-exams" onclick="switchTab(this)">الامتحانات</button>
-    <button data-tab="tab-prep" onclick="switchTab(this)">التحاضير</button>
-  </nav>
+    <!-- السلوك -->
+    <div class="panel" id="panel-behavior">
+      <div class="section-label">السلوك</div>
+      <div id="behaviorList"></div>
+      <div class="form-box">
+        <input id="behTitle" placeholder="تقييم الأسبوع" />
+        <input id="behStatus" placeholder="النتيجة (مثلاً: ممتاز)" />
+        <button class="btn-primary" onclick="addItem('behavior', 'behTitle', 'behStatus')">إضافة تقييم</button>
+      </div>
+    </div>
+
+    <!-- الإعلانات والتحاضير -->
+    <div class="panel" id="panel-notices">
+      <div class="section-label">الإعلانات والتحاضير</div>
+      <div id="noticesList"></div>
+      <div class="form-box">
+        <input id="noticeTitle" placeholder="عنوان التحضير أو الإعلان" />
+        <input id="noticeStatus" placeholder="التفاصيل أو الموعد" />
+        <button class="btn-primary" onclick="addItem('notices', 'noticeTitle', 'noticeStatus')">إضافة إعلان</button>
+      </div>
+    </div>
+
+    <div class="footnote">بيانات محلية على جهازك — مدرستي</div>
+  </div>
 
   <script>
-    const defaults = {
-      hw: [{ sub: 'الرياضيات', meta: 'الأحد', note: 'حل تمارين التحليل صفحة 42' }],
-      exams: [{ sub: 'الكيمياء', meta: '24 كانون الأول', note: 'الفصل الثالث: المعادلات الكيميائية' }],
-      prep: [{ sub: 'الأحياء', meta: 'الجهاز الدوراني', note: 'مراجعة الشرايين والأوردة والدورة الكبرى' }]
+    const STORAGE_KEY = 'madrasati_card_ui_v1';
+    const defaultData = {
+      studentName: 'مايا حسن',
+      grade: 'الثالث متوسط',
+      grades: [
+        { subject: 'الرياضيات', score: 92 },
+        { subject: 'اللغة العربية', score: 88 },
+        { subject: 'اللغة الإنكليزية', score: 85 },
+        { subject: 'الفيزياء', score: 90 },
+        { subject: 'الكيمياء', score: 94 }
+      ],
+      homework: [{ title: 'واجب الرياضيات', status: 'تم التسليم' }],
+      daily: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
+      exams: [{ title: 'امتحان الفيزياء', status: 'الأحد' }],
+      attendance: { present: 19, absent: 1 },
+      behavior: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
+      notices: [{ title: 'تحضير الأحياء', status: 'الجهاز الدوراني' }]
     };
 
-    function loadStore(key) {
-      const saved = localStorage.getItem('madrasati_' + key);
-      if (saved) return JSON.parse(saved);
-      localStorage.setItem('madrasati_' + key, JSON.stringify(defaults[key]));
-      return defaults[key];
+    let state = loadState();
+    const titles = {
+      grades: 'الدرجات',
+      homework: 'الواجبات',
+      daily: 'المستوى اليومي',
+      exams: 'الامتحانات',
+      attendance: 'الحضور والغياب',
+      behavior: 'السلوك',
+      notices: 'الإعلانات والتحاضير'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultData, ...JSON.parse(raw) } : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
     }
 
-    function switchTab(btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById(btn.dataset.tab).classList.add('active');
-      btn.classList.add('active');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function showRecord() {
-      const grade = document.getElementById('grade').value;
-      const id = document.getElementById('studentId').value.trim() || 'STU-101';
-      document.getElementById('recGrade').textContent = grade;
-      document.getElementById('recName').textContent = `نور الهدى (${id})`;
+    function openPanel(key) {
+      document.getElementById('homeMenu').style.display = 'none';
+      document.getElementById('studentBar').style.display = 'none';
+      document.getElementById('backBtn').style.display = 'inline-block';
+      document.getElementById('screenTitle').textContent = titles[key] || 'مدرستي';
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + key).classList.add('active');
+      renderAll();
     }
 
-    function renderList(key, targetId) {
-      const list = loadStore(key);
-      const el = document.getElementById(targetId);
-      el.innerHTML = list.map(x => `
-        <div class="item">
-          <span class="badge">${x.sub} — ${x.meta}</span>
-          <div>${x.note}</div>
+    function goHome() {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('homeMenu').style.display = 'flex';
+      document.getElementById('studentBar').style.display = 'flex';
+      document.getElementById('backBtn').style.display = 'none';
+      document.getElementById('screenTitle').textContent = 'متابعة الطالب';
+      renderHeader();
+    }
+
+    function updateStudentMeta() {
+      state.studentName = document.getElementById('studentNameInput').value.trim() || 'طالب';
+      state.grade = document.getElementById('gradeSelect').value;
+      saveState();
+      renderHeader();
+    }
+
+    function renderHeader() {
+      document.getElementById('studentNameInput').value = state.studentName;
+      document.getElementById('gradeSelect').value = state.grade;
+      document.getElementById('studentSubtitle').textContent = `الطالب: ${state.studentName} — ${state.grade}`;
+    }
+
+    function addGrade() {
+      const subject = document.getElementById('gradeSubject').value.trim();
+      const score = Number(document.getElementById('gradeScore').value);
+      if (!subject || Number.isNaN(score)) return;
+      const idx = state.grades.findIndex(g => g.subject === subject);
+      if (idx >= 0) state.grades[idx].score = score;
+      else state.grades.push({ subject, score });
+      document.getElementById('gradeSubject').value = '';
+      document.getElementById('gradeScore').value = '';
+      saveState();
+      renderGrades();
+    }
+
+    function deleteGrade(i) {
+      state.grades.splice(i, 1);
+      saveState();
+      renderGrades();
+    }
+
+    function renderGrades() {
+      const list = document.getElementById('gradesList');
+      list.innerHTML = state.grades.map((g, i) => `
+        <div class="row-card">
+          <span>${g.subject}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="val-ok">${g.score}</span>
+            <button class="del-btn" onclick="deleteGrade(${i})">حذف</button>
+          </div>
         </div>
-      `).join('');
+      `).join('') || '<div class="row-card">لا توجد درجات مضافة</div>';
+
+      const scores = state.grades.map(g => Math.max(15, Math.min(100, Number(g.score) || 50)));
+      const bars = scores.length ? scores : [45, 65, 55, 80, 88, 95];
+      document.getElementById('levelBars').innerHTML = bars.slice(0, 6).map(v =>
+        `<div class="bar" style="height:${v}%"></div>`
+      ).join('');
     }
 
-    function addEntry(key, subId, metaId, noteId, targetId) {
-      const sub = document.getElementById(subId).value.trim();
-      const meta = document.getElementById(metaId).value.trim();
-      const note = document.getElementById(noteId).value.trim();
-      if (!sub || !note) return;
-      const list = loadStore(key);
-      list.unshift({ sub, meta: meta || 'اليوم', note });
-      localStorage.setItem('madrasati_' + key, JSON.stringify(list));
-      document.getElementById(subId).value = '';
-      document.getElementById(metaId).value = '';
-      document.getElementById(noteId).value = '';
-      renderList(key, targetId);
+    function addItem(key, titleId, statusId) {
+      const title = document.getElementById(titleId).value.trim();
+      const status = document.getElementById(statusId).value.trim();
+      if (!title) return;
+      state[key].unshift({ title, status: status || 'مسجل' });
+      document.getElementById(titleId).value = '';
+      document.getElementById(statusId).value = '';
+      saveState();
+      renderList(key);
     }
 
-    renderList('hw', 'hwList');
-    renderList('exams', 'examsList');
-    renderList('prep', 'prepList');
+    function deleteItem(key, i) {
+      state[key].splice(i, 1);
+      saveState();
+      renderList(key);
+    }
+
+    function renderList(key) {
+      const el = document.getElementById(key + 'List');
+      if (!el) return;
+      const items = state[key] || [];
+      el.innerHTML = items.map((item, i) => `
+        <div class="row-card">
+          <span>${item.title}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="val-warn">${item.status}</span>
+            <button class="del-btn" onclick="deleteItem('${key}', ${i})">حذف</button>
+          </div>
+        </div>
+      `).join('') || '<div class="row-card">لا توجد عناصر بعد</div>';
+    }
+
+    function saveAttendance() {
+      const p = Number(document.getElementById('presentInput').value);
+      const a = Number(document.getElementById('absentInput').value);
+      if (!Number.isNaN(p) && document.getElementById('presentInput').value !== '') state.attendance.present = p;
+      if (!Number.isNaN(a) && document.getElementById('absentInput').value !== '') state.attendance.absent = a;
+      document.getElementById('presentInput').value = '';
+      document.getElementById('absentInput').value = '';
+      saveState();
+      renderAttendance();
+    }
+
+    function renderAttendance() {
+      document.getElementById('attPresent').textContent = state.attendance.present;
+      document.getElementById('attAbsent').textContent = state.attendance.absent;
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderGrades();
+      renderAttendance();
+      ['homework', 'daily', 'exams', 'behavior', 'notices'].forEach(renderList);
+    }
+
+    renderAll();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
