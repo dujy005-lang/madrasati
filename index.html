@@ -6,6 +6,11 @@
   <title>مدرستي</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#E89AB8" />
+  <script>
+    window.addEventListener('error', (e) => {
+      alert('خطأ بالسطر ' + e.lineno + ': ' + e.message);
+    });
+  </script>
   <style>
     :root {
       --pink: #E89AB8;
@@ -170,7 +175,7 @@
     <div class="header-card">
       <div class="header-top">
         <h1 class="header-title" id="screenTitle">متابعة الطالب</h1>
-        <button class="back-btn" id="backBtn" style="display:none" onclick="goHome()">القائمة</button>
+        <button type="button" class="back-btn" id="backBtn" style="display:none" onclick="goHome()">القائمة</button>
       </div>
       <p class="sub-student" id="studentSubtitle">الطالب: مايا حسن — الثالث متوسط</p>
       <div id="studentControls">
@@ -197,13 +202,13 @@
     </div>
 
     <div class="menu-list" id="homeMenu">
-      <button class="menu-item" data-panel="grades"><span class="menu-left"><span class="gold-dot"></span>الدرجات</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="homework"><span class="menu-left"><span class="gold-dot"></span>الواجبات</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="daily"><span class="menu-left"><span class="gold-dot"></span>المستوى اليومي</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="exams"><span class="menu-left"><span class="gold-dot"></span>الامتحانات</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="attendance"><span class="menu-left"><span class="gold-dot"></span>الحضور والغياب</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="behavior"><span class="menu-left"><span class="gold-dot"></span>السلوك</span><span class="chevron">‹</span></button>
-      <button class="menu-item" data-panel="notices"><span class="menu-left"><span class="gold-dot"></span>الإعلانات والتحاضير</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="grades"><span class="menu-left"><span class="gold-dot"></span>الدرجات</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="homework"><span class="menu-left"><span class="gold-dot"></span>الواجبات</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="daily"><span class="menu-left"><span class="gold-dot"></span>المستوى اليومي</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="exams"><span class="menu-left"><span class="gold-dot"></span>الامتحانات</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="attendance"><span class="menu-left"><span class="gold-dot"></span>الحضور والغياب</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="behavior"><span class="menu-left"><span class="gold-dot"></span>السلوك</span><span class="chevron">‹</span></button>
+      <button type="button" class="menu-item" data-panel="notices"><span class="menu-left"><span class="gold-dot"></span>الإعلانات والتحاضير</span><span class="chevron">‹</span></button>
     </div>
 
     <div class="panel" id="panel-grades">
@@ -216,7 +221,7 @@
       <div class="form-box">
         <input id="gradeSubject" placeholder="المادة (مثلاً: الرياضيات)" />
         <input id="gradeScore" type="number" min="0" max="100" placeholder="الدرجة (0 - 100)" />
-        <button class="btn-primary" onclick="addGrade()">إضافة / تحديث درجة</button>
+        <button type="button" class="btn-primary" onclick="addGrade()">إضافة / تحديث درجة</button>
       </div>
     </div>
 
@@ -226,7 +231,7 @@
       <div class="form-box">
         <input id="hwTitle" placeholder="عنوان الواجب" />
         <input id="hwStatus" placeholder="الحالة" />
-        <button class="btn-primary" onclick="addItem('homework', 'hwTitle', 'hwStatus')">إضافة واجب</button>
+        <button type="button" class="btn-primary" onclick="addItem('homework', 'hwTitle', 'hwStatus')">إضافة واجب</button>
       </div>
     </div>
 
@@ -236,7 +241,7 @@
       <div class="form-box">
         <input id="dailyTitle" placeholder="البند" />
         <input id="dailyStatus" placeholder="الملاحظة أو اليوم" />
-        <button class="btn-primary" onclick="addItem('daily', 'dailyTitle', 'dailyStatus')">إضافة متابعة</button>
+        <button type="button" class="btn-primary" onclick="addItem('daily', 'dailyTitle', 'dailyStatus')">إضافة متابعة</button>
       </div>
     </div>
 
@@ -246,7 +251,7 @@
       <div class="form-box">
         <input id="examTitle" placeholder="المادة" />
         <input id="examStatus" placeholder="الموعد" />
-        <button class="btn-primary" onclick="addItem('exams', 'examTitle', 'examStatus')">إضافة امتحان</button>
+        <button type="button" class="btn-primary" onclick="addItem('exams', 'examTitle', 'examStatus')">إضافة امتحان</button>
       </div>
     </div>
 
@@ -257,9 +262,250 @@
       <div class="form-box">
         <input id="presentInput" type="number" min="0" placeholder="عدد أيام الحضور" />
         <input id="absentInput" type="number" min="0" placeholder="عدد أيام الغياب" />
-        <button class="btn-primary" onclick="saveAttendance()">تحديث الحضور والغياب</button>
+        <button type="button" class="btn-primary" onclick="saveAttendance()">تحديث الحضور والغياب</button>
       </div>
     </div>
 
     <div class="panel" id="panel-behavior">
       <div class="section-label">السلوك</div>
+      <div id="behaviorList"></div>
+      <div class="form-box">
+        <input id="behTitle" placeholder="تقييم الأسبوع" />
+        <input id="behStatus" placeholder="النتيجة" />
+        <button type="button" class="btn-primary" onclick="addItem('behavior', 'behTitle', 'behStatus')">إضافة تقييم</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-notices">
+      <div class="section-label">الإعلانات والتحاضير</div>
+      <div id="noticesList"></div>
+      <div class="form-box">
+        <input id="noticeTitle" placeholder="عنوان التحضير أو الإعلان" />
+        <input id="noticeStatus" placeholder="التفاصيل أو الموعد" />
+        <button type="button" class="btn-primary" onclick="addItem('notices', 'noticeTitle', 'noticeStatus')">إضافة إعلان</button>
+      </div>
+    </div>
+
+    <div class="footnote">بيانات محلية على جهازك — مدرستي</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'madrasati_card_ui_pink_light_v4';
+    const defaultData = {
+      studentName: 'مايا حسن',
+      grade: 'الثالث متوسط',
+      grades: [
+        { subject: 'الرياضيات', score: 92 },
+        { subject: 'اللغة العربية', score: 88 },
+        { subject: 'اللغة الإنكليزية', score: 85 },
+        { subject: 'الفيزياء', score: 90 },
+        { subject: 'الكيمياء', score: 94 }
+      ],
+      homework: [{ title: 'واجب الرياضيات', status: 'تم التسليم' }],
+      daily: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
+      exams: [{ title: 'امتحان الفيزياء', status: 'الأحد' }],
+      attendance: { present: 19, absent: 1 },
+      behavior: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
+      notices: [{ title: 'تحضير الأحياء', status: 'الجهاز الدوراني' }]
+    };
+
+    const demoStudents = {
+      'STU-3M-01': {
+        studentName: 'نور علي',
+        grade: 'الثالث متوسط',
+        grades: [{ subject: 'الرياضيات', score: 95 }, { subject: 'الكيمياء', score: 91 }, { subject: 'الفيزياء', score: 89 }],
+        homework: [{ title: 'واجب الإنكليزي', status: 'تم التسليم' }],
+        daily: [{ title: 'تحضير اليوم', status: 'ممتاز' }],
+        exams: [{ title: 'امتحان الرياضيات', status: 'الثلاثاء' }],
+        attendance: { present: 21, absent: 0 },
+        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }],
+        notices: [{ title: 'تحضير الأحياء', status: 'الجهاز العصبي' }]
+      },
+      'STU-2M-04': {
+        studentName: 'زينب محمد',
+        grade: 'الثاني متوسط',
+        grades: [{ subject: 'الرياضيات', score: 86 }, { subject: 'العلوم', score: 92 }],
+        homework: [{ title: 'حل تمارين العلوم', status: 'قيد المراجعة' }],
+        daily: [{ title: 'تحضير اليوم', status: 'جيد جداً' }],
+        exams: [{ title: 'امتحان الاجتماعيات', status: 'الأربعاء' }],
+        attendance: { present: 18, absent: 2 },
+        behavior: [{ title: 'تقييم الأسبوع', status: 'جيد جداً' }],
+        notices: [{ title: 'تحضير العربي', status: 'قواعد الإملاء' }]
+      },
+      'STU-6P-12': {
+        studentName: 'مريم خالد',
+        grade: 'السادس إعدادي',
+        grades: [{ subject: 'الأحياء', score: 97 }, { subject: 'الكيمياء', score: 96 }],
+        homework: [{ title: 'مراجعة الفصل الثالث', status: 'تم التسليم' }],
+        daily: [{ title: 'متابعة اليوم', status: 'ممتاز' }],
+        exams: [{ title: 'امتحان شامل فيزياء', status: 'الخميس' }],
+        attendance: { present: 20, absent: 1 },
+        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }],
+        notices: [{ title: 'جدول المراجعة', status: 'نصف السنة' }]
+      }
+    };
+
+    const titles = {
+      grades: 'الدرجات',
+      homework: 'الواجبات',
+      daily: 'المستوى اليومي',
+      exams: 'الامتحانات',
+      attendance: 'الحضور والغياب',
+      behavior: 'السلوك',
+      notices: 'الإعلانات والتحاضير'
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(defaultData)); }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...cloneDefault(), ...JSON.parse(raw) } : cloneDefault();
+      } catch {
+        return cloneDefault();
+      }
+    }
+    let state = loadState();
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function applyDemoCode() {
+      const code = document.getElementById('codeInput').value.trim().toUpperCase();
+      const sample = demoStudents[code];
+      if (!sample) {
+        alert('الكود غير موجود. جرّبي: STU-3M-01 أو STU-2M-04 أو STU-6P-12');
+        return;
+      }
+      state = { ...state, ...JSON.parse(JSON.stringify(sample)) };
+      saveState();
+      renderAll();
+    }
+
+    function openPanel(key) {
+      const panel = document.getElementById('panel-' + key);
+      if (!panel) return;
+      document.getElementById('homeMenu').style.display = 'none';
+      document.getElementById('studentControls').style.display = 'none';
+      document.getElementById('backBtn').style.display = 'inline-block';
+      document.getElementById('screenTitle').textContent = titles[key] || 'مدرستي';
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      panel.classList.add('active');
+      renderAll();
+    }
+
+    function goHome() {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('homeMenu').style.display = 'flex';
+      document.getElementById('studentControls').style.display = 'block';
+      document.getElementById('backBtn').style.display = 'none';
+      document.getElementById('screenTitle').textContent = 'متابعة الطالب';
+      renderHeader();
+    }
+
+    function updateStudentMeta() {
+      state.studentName = document.getElementById('studentNameInput').value.trim() || 'طالب';
+      state.grade = document.getElementById('gradeSelect').value;
+      saveState();
+      renderHeader();
+    }
+
+    function renderHeader() {
+      document.getElementById('studentNameInput').value = state.studentName;
+      document.getElementById('gradeSelect').value = state.grade;
+      document.getElementById('studentSubtitle').textContent = `الطالب: ${state.studentName} — ${state.grade}`;
+    }
+
+    function addGrade() {
+      const subject = document.getElementById('gradeSubject').value.trim();
+      const score = Number(document.getElementById('gradeScore').value);
+      if (!subject || Number.isNaN(score)) return;
+      const idx = state.grades.findIndex(g => g.subject === subject);
+      if (idx >= 0) state.grades[idx].score = score;
+      else state.grades.push({ subject, score });
+      document.getElementById('gradeSubject').value = '';
+      document.getElementById('gradeScore').value = '';
+      saveState();
+      renderGrades();
+    }
+
+    function deleteGrade(i) { state.grades.splice(i, 1); saveState(); renderGrades(); }
+
+    function renderGrades() {
+      const list = document.getElementById('gradesList');
+      list.innerHTML = state.grades.map((g, i) => `
+        <div class="row-card">
+          <span>${g.subject}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="val-ok">${g.score}</span>
+            <button type="button" class="del-btn" onclick="deleteGrade(${i})">حذف</button>
+          </div>
+        </div>
+      `).join('') || '<div class="row-card">لا توجد درجات مضافة</div>';
+
+      const scores = state.grades.map(g => Math.max(15, Math.min(100, Number(g.score) || 50)));
+      const bars = scores.length ? scores : [45, 65, 55, 80, 88, 95];
+      document.getElementById('levelBars').innerHTML = bars.slice(0, 6).map(v => `<div class="bar" style="height:${v}%"></div>`).join('');
+    }
+
+    function addItem(key, titleId, statusId) {
+      const title = document.getElementById(titleId).value.trim();
+      const status = document.getElementById(statusId).value.trim();
+      if (!title) return;
+      state[key].unshift({ title, status: status || 'مسجل' });
+      document.getElementById(titleId).value = '';
+      document.getElementById(statusId).value = '';
+      saveState();
+      renderList(key);
+    }
+
+    function deleteItem(key, i) { state[key].splice(i, 1); saveState(); renderList(key); }
+
+    function renderList(key) {
+      const el = document.getElementById(key + 'List');
+      if (!el) return;
+      const items = state[key] || [];
+      el.innerHTML = items.map((item, i) => `
+        <div class="row-card">
+          <span>${item.title}</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="val-warn">${item.status}</span>
+            <button type="button" class="del-btn" onclick="deleteItem('${key}', ${i})">حذف</button>
+          </div>
+        </div>
+      `).join('') || '<div class="row-card">لا توجد عناصر بعد</div>';
+    }
+
+    function saveAttendance() {
+      const p = Number(document.getElementById('presentInput').value);
+      const a = Number(document.getElementById('absentInput').value);
+      if (!Number.isNaN(p) && document.getElementById('presentInput').value !== '') state.attendance.present = p;
+      if (!Number.isNaN(a) && document.getElementById('absentInput').value !== '') state.attendance.absent = a;
+      document.getElementById('presentInput').value = '';
+      document.getElementById('absentInput').value = '';
+      saveState();
+      renderAttendance();
+    }
+
+    function renderAttendance() {
+      document.getElementById('attPresent').textContent = state.attendance.present;
+      document.getElementById('attAbsent').textContent = state.attendance.absent;
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderGrades();
+      renderAttendance();
+      ['homework', 'daily', 'exams', 'behavior', 'notices'].forEach(renderList);
+    }
+
+    document.querySelectorAll('.menu-item[data-panel]').forEach(btn => {
+      btn.addEventListener('click', () => openPanel(btn.dataset.panel));
+    });
+
+    renderAll();
+
+    // معطّل مؤقتاً لعزل تعارض الكاش أثناء الفحص
+    // if ('serviceWorker' in navigator) {
+    //   navigator.serviceWorker.register('./sw.js').catch(() => {});
+    // }
+  </script>
+</body>
+</html>
