@@ -266,7 +266,7 @@
           <span>دعاء المذاكرة</span>
         </div>
         <div class="dua-frame">
-          <img src="./dua-study.jpg" alt="دعاء المذاكرة" />
+          <img src="./499d9ef53bd7564b89b5c46861b40548.jpg" alt="دعاء المذاكرة" />
         </div>
       </div>
 
@@ -282,7 +282,7 @@
     <div class="panel" id="panel-schedule">
       <div class="section-label" id="scheduleGradeTitle">الجدول الأسبوعي</div>
       <div class="schedule-card">
-        <img id="scheduleImg" src="./schedule-default.jpg" alt="الجدول الأسبوعي" />
+        <img id="scheduleImg" src="./IMG-20261219-WA0067.jpg" alt="الجدول الأسبوعي" />
       </div>
       <div class="schedule-note">يعرض حالياً الجدول الافتراضي للصف المختار لحين رفع صور كل صف.</div>
     </div>
@@ -357,13 +357,14 @@
 
   <script>
     const STORAGE_KEY = 'madrasati_card_ui_pink_light_v5';
+    const DEFAULT_SCHEDULE_IMG = './IMG-20261219-WA0067.jpg';
     const schedulesByGrade = {
-      'الأول متوسط': './schedule-default.jpg',
-      'الثاني متوسط': './schedule-default.jpg',
-      'الثالث متوسط': './schedule-default.jpg',
-      'الرابع إعدادي': './schedule-default.jpg',
-      'الخامس إعدادي': './schedule-default.jpg',
-      'السادس إعدادي': './schedule-default.jpg'
+      'الأول متوسط': DEFAULT_SCHEDULE_IMG,
+      'الثاني متوسط': DEFAULT_SCHEDULE_IMG,
+      'الثالث متوسط': DEFAULT_SCHEDULE_IMG,
+      'الرابع إعدادي': DEFAULT_SCHEDULE_IMG,
+      'الخامس إعدادي': DEFAULT_SCHEDULE_IMG,
+      'السادس إعدادي': DEFAULT_SCHEDULE_IMG
     };
 
     const defaultData = {
@@ -487,7 +488,7 @@
 
     function renderSchedule() {
       document.getElementById('scheduleGradeTitle').textContent = `الجدول الأسبوعي — ${state.grade}`;
-      document.getElementById('scheduleImg').src = schedulesByGrade[state.grade] || './schedule-default.jpg';
+      document.getElementById('scheduleImg').src = schedulesByGrade[state.grade] || DEFAULT_SCHEDULE_IMG;
     }
 
     function addGrade() {
