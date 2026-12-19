@@ -6,6 +6,9 @@
   <title>مدرستي</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#E89AB8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
   <script>
     window.addEventListener('error', (e) => {
       alert('خطأ بالسطر ' + e.lineno + ': ' + e.message);
@@ -24,13 +27,18 @@
       --warn: #B85A84;
       --border: #F7DCE6;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: "Cairo", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 800;
+    }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 16px 14px 36px;
+      font-size: 16px;
     }
     .app { max-width: 440px; margin: 0 auto; }
     .header-card {
@@ -42,37 +50,68 @@
       margin-bottom: 14px;
     }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .header-title { margin: 0; font-size: 21px; font-weight: 800; }
+    .header-title { margin: 0; font-size: 24px; font-weight: 900; }
     .back-btn {
-      background: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.24);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.38);
+      border: 1px solid rgba(255,255,255,0.42);
       border-radius: 12px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 7px 14px;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
     }
-    .sub-student { margin: 6px 0 0; font-size: 13px; color: rgba(255,255,255,0.95); }
+    .sub-student { margin: 8px 0 0; font-size: 15px; font-weight: 800; color: rgba(255,255,255,0.98); }
     .student-bar, .code-bar { display: flex; gap: 8px; margin-top: 10px; }
     .student-bar input, .student-bar select, .code-bar input {
       border: none;
       border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 13px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
       background: rgba(255,255,255,0.98);
       color: var(--text);
     }
     .student-bar input, .code-bar input { flex: 1; min-width: 0; }
     .code-btn {
-      background: rgba(255,255,255,0.26);
+      background: rgba(255,255,255,0.28);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.42);
+      border: 1px solid rgba(255,255,255,0.46);
       border-radius: 12px;
-      padding: 0 14px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 0 16px;
+      font-size: 15px;
+      font-weight: 900;
       cursor: pointer;
+    }
+    .dua-box {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(196, 107, 144, 0.08);
+    }
+    .dua-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--pink-deep);
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .dua-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #FFF9FB;
+    }
+    .dua-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
     }
     .menu-list { display: flex; flex-direction: column; gap: 10px; }
     .menu-item {
@@ -81,7 +120,7 @@
       background: linear-gradient(135deg, var(--pink), var(--pink-deep));
       color: #fff;
       border-radius: 16px;
-      padding: 15px 16px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -89,7 +128,7 @@
       box-shadow: 0 5px 14px rgba(196, 107, 144, 0.16);
     }
     .menu-item:active { transform: scale(0.985); }
-    .menu-left { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; }
+    .menu-left { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 900; }
     .gold-dot {
       width: 18px;
       height: 18px;
@@ -98,7 +137,7 @@
       flex-shrink: 0;
       box-shadow: 0 0 0 3px rgba(251, 228, 236, 0.45);
     }
-    .chevron { font-size: 20px; line-height: 1; }
+    .chevron { font-size: 24px; font-weight: 900; line-height: 1; }
     .panel {
       display: none;
       background: var(--card);
@@ -108,20 +147,21 @@
       box-shadow: 0 6px 18px rgba(196, 107, 144, 0.06);
     }
     .panel.active { display: block; }
-    .section-label { font-size: 14px; font-weight: 800; color: var(--pink-deep); margin: 4px 0 10px; }
+    .section-label { font-size: 17px; font-weight: 900; color: var(--pink-deep); margin: 4px 0 10px; }
     .row-card {
       background: #FFFBFD;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+      font-size: 15px;
     }
-    .val-ok { color: var(--ok); font-weight: 800; font-size: 16px; }
-    .val-warn { color: var(--warn); font-weight: 800; font-size: 14px; }
+    .val-ok { color: var(--ok); font-weight: 900; font-size: 17px; }
+    .val-warn { color: var(--warn); font-weight: 900; font-size: 15px; }
     .chart-box {
       margin-top: 12px;
       background: linear-gradient(160deg, var(--pink), var(--pink-deep));
@@ -129,7 +169,7 @@
       padding: 14px;
       color: #fff;
     }
-    .chart-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; text-align: center; }
+    .chart-title { font-size: 15px; font-weight: 900; margin-bottom: 12px; text-align: center; }
     .bars { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 8px; height: 92px; }
     .bar { background: var(--gold); border-radius: 8px 8px 4px 4px; min-height: 18px; }
     .form-box {
@@ -141,10 +181,11 @@
     }
     .form-box input, .form-box select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 800;
       background: #fff;
       color: var(--text);
     }
@@ -153,21 +194,39 @@
       color: #fff;
       border: none;
       border-radius: 12px;
-      padding: 11px;
-      font-size: 14px;
-      font-weight: 700;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 900;
       cursor: pointer;
     }
     .del-btn {
       background: transparent;
       border: none;
       color: #B91C1C;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 900;
       cursor: pointer;
       padding: 4px 6px;
     }
-    .footnote { text-align: center; font-size: 12px; color: var(--muted); margin-top: 14px; }
+    .schedule-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFF9FB;
+    }
+    .schedule-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .schedule-note {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footnote { text-align: center; font-size: 13px; font-weight: 800; color: var(--muted); margin-top: 14px; }
   </style>
 </head>
 <body>
@@ -202,13 +261,30 @@
     </div>
 
     <div class="menu-list" id="homeMenu">
+      <div class="dua-box">
+        <div class="dua-header">
+          <span>دعاء المذاكرة</span>
+        </div>
+        <div class="dua-frame">
+          <img src="./dua-study.jpg" alt="دعاء المذاكرة" />
+        </div>
+      </div>
+
+      <button type="button" class="menu-item" data-panel="schedule"><span class="menu-left"><span class="gold-dot"></span>الجدول الأسبوعي</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="grades"><span class="menu-left"><span class="gold-dot"></span>الدرجات</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="homework"><span class="menu-left"><span class="gold-dot"></span>الواجبات</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="daily"><span class="menu-left"><span class="gold-dot"></span>المستوى اليومي</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="exams"><span class="menu-left"><span class="gold-dot"></span>الامتحانات</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="attendance"><span class="menu-left"><span class="gold-dot"></span>الحضور والغياب</span><span class="chevron">‹</span></button>
       <button type="button" class="menu-item" data-panel="behavior"><span class="menu-left"><span class="gold-dot"></span>السلوك</span><span class="chevron">‹</span></button>
-      <button type="button" class="menu-item" data-panel="notices"><span class="menu-left"><span class="gold-dot"></span>الإعلانات والتحاضير</span><span class="chevron">‹</span></button>
+    </div>
+
+    <div class="panel" id="panel-schedule">
+      <div class="section-label" id="scheduleGradeTitle">الجدول الأسبوعي</div>
+      <div class="schedule-card">
+        <img id="scheduleImg" src="./schedule-default.jpg" alt="الجدول الأسبوعي" />
+      </div>
+      <div class="schedule-note">يعرض حالياً الجدول الافتراضي للصف المختار لحين رفع صور كل صف.</div>
     </div>
 
     <div class="panel" id="panel-grades">
@@ -276,21 +352,20 @@
       </div>
     </div>
 
-    <div class="panel" id="panel-notices">
-      <div class="section-label">الإعلانات والتحاضير</div>
-      <div id="noticesList"></div>
-      <div class="form-box">
-        <input id="noticeTitle" placeholder="عنوان التحضير أو الإعلان" />
-        <input id="noticeStatus" placeholder="التفاصيل أو الموعد" />
-        <button type="button" class="btn-primary" onclick="addItem('notices', 'noticeTitle', 'noticeStatus')">إضافة إعلان</button>
-      </div>
-    </div>
-
     <div class="footnote">بيانات محلية على جهازك — مدرستي</div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'madrasati_card_ui_pink_light_v4';
+    const STORAGE_KEY = 'madrasati_card_ui_pink_light_v5';
+    const schedulesByGrade = {
+      'الأول متوسط': './schedule-default.jpg',
+      'الثاني متوسط': './schedule-default.jpg',
+      'الثالث متوسط': './schedule-default.jpg',
+      'الرابع إعدادي': './schedule-default.jpg',
+      'الخامس إعدادي': './schedule-default.jpg',
+      'السادس إعدادي': './schedule-default.jpg'
+    };
+
     const defaultData = {
       studentName: 'مايا حسن',
       grade: 'الثالث متوسط',
@@ -305,8 +380,7 @@
       daily: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
       exams: [{ title: 'امتحان الفيزياء', status: 'الأحد' }],
       attendance: { present: 19, absent: 1 },
-      behavior: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }],
-      notices: [{ title: 'تحضير الأحياء', status: 'الجهاز الدوراني' }]
+      behavior: [{ title: 'تقييم هذا الأسبوع', status: 'ممتاز' }]
     };
 
     const demoStudents = {
@@ -318,8 +392,7 @@
         daily: [{ title: 'تحضير اليوم', status: 'ممتاز' }],
         exams: [{ title: 'امتحان الرياضيات', status: 'الثلاثاء' }],
         attendance: { present: 21, absent: 0 },
-        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }],
-        notices: [{ title: 'تحضير الأحياء', status: 'الجهاز العصبي' }]
+        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }]
       },
       'STU-2M-04': {
         studentName: 'زينب محمد',
@@ -329,8 +402,7 @@
         daily: [{ title: 'تحضير اليوم', status: 'جيد جداً' }],
         exams: [{ title: 'امتحان الاجتماعيات', status: 'الأربعاء' }],
         attendance: { present: 18, absent: 2 },
-        behavior: [{ title: 'تقييم الأسبوع', status: 'جيد جداً' }],
-        notices: [{ title: 'تحضير العربي', status: 'قواعد الإملاء' }]
+        behavior: [{ title: 'تقييم الأسبوع', status: 'جيد جداً' }]
       },
       'STU-6P-12': {
         studentName: 'مريم خالد',
@@ -340,19 +412,18 @@
         daily: [{ title: 'متابعة اليوم', status: 'ممتاز' }],
         exams: [{ title: 'امتحان شامل فيزياء', status: 'الخميس' }],
         attendance: { present: 20, absent: 1 },
-        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }],
-        notices: [{ title: 'جدول المراجعة', status: 'نصف السنة' }]
+        behavior: [{ title: 'تقييم الأسبوع', status: 'ممتاز' }]
       }
     };
 
     const titles = {
+      schedule: 'الجدول الأسبوعي',
       grades: 'الدرجات',
       homework: 'الواجبات',
       daily: 'المستوى اليومي',
       exams: 'الامتحانات',
       attendance: 'الحضور والغياب',
-      behavior: 'السلوك',
-      notices: 'الإعلانات والتحاضير'
+      behavior: 'السلوك'
     };
 
     function cloneDefault() { return JSON.parse(JSON.stringify(defaultData)); }
@@ -405,12 +476,18 @@
       state.grade = document.getElementById('gradeSelect').value;
       saveState();
       renderHeader();
+      renderSchedule();
     }
 
     function renderHeader() {
       document.getElementById('studentNameInput').value = state.studentName;
       document.getElementById('gradeSelect').value = state.grade;
       document.getElementById('studentSubtitle').textContent = `الطالب: ${state.studentName} — ${state.grade}`;
+    }
+
+    function renderSchedule() {
+      document.getElementById('scheduleGradeTitle').textContent = `الجدول الأسبوعي — ${state.grade}`;
+      document.getElementById('scheduleImg').src = schedulesByGrade[state.grade] || './schedule-default.jpg';
     }
 
     function addGrade() {
@@ -491,9 +568,10 @@
 
     function renderAll() {
       renderHeader();
+      renderSchedule();
       renderGrades();
       renderAttendance();
-      ['homework', 'daily', 'exams', 'behavior', 'notices'].forEach(renderList);
+      ['homework', 'daily', 'exams', 'behavior'].forEach(renderList);
     }
 
     document.querySelectorAll('.menu-item[data-panel]').forEach(btn => {
@@ -501,11 +579,6 @@
     });
 
     renderAll();
-
-    // معطّل مؤقتاً لعزل تعارض الكاش أثناء الفحص
-    // if ('serviceWorker' in navigator) {
-    //   navigator.serviceWorker.register('./sw.js').catch(() => {});
-    // }
   </script>
 </body>
 </html>
